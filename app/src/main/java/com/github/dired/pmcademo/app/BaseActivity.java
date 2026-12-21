@@ -182,7 +182,6 @@ public class BaseActivity extends Activity implements DisplayManager.Listener {
 
     @Override
     public void displayChanged(DisplayManager.Display display) {
-        AppNotificationManager.getInstance().notify(NOTIFICATION_DISPLAY_CHANGED);
     }
 
     protected void setAutoPowerOffMode(boolean enable) {

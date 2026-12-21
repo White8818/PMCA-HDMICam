@@ -1,6 +1,6 @@
 # PMCA-HDMICam（HDMI 监视器）
 
-**简体中文说明见 [README.zh-CN.md](README.zh-CN.md)** —— 本分支已完成简体中文汉化，应用名改为「HDMI 监视器」。
+**简体中文说明见 [README.zh-CN.md](README.zh-CN.md)** —— 本分支为精简汉化版：应用名改为「HDMI 监视器」，只保留 HDMI 监视器功能，打开应用即直接进入监视画面，其余菜单与功能已移除。
 
 > # Update on How To Install 2026-11-21
 

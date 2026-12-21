@@ -1,38 +1,31 @@
-# HDMI 监视器（PMCA-HDMICam 汉化版）
+# HDMI 监视器（PMCA-HDMICam 精简汉化版）
 
 [English](README.md) | **简体中文**
 
-面向索尼相机的 PMCA（PlayMemories Camera Apps）应用，基于 [dired/PMCA-HDMICam](https://github.com/dired/PMCA-HDMICam) 与 [ma1co/OpenMemories-Framework](https://github.com/ma1co/OpenMemories-Framework)。核心功能是让支持 PMCA 的索尼相机通过 HDMI 输出**无菜单、无文字叠加的干净画面**，可直接接 HDMI 采集卡当监视器或摄像头使用，同时规避部分机型在 HDMI 输出时出现的 **E:62:10** 报错。
+面向索尼相机的 PMCA（PlayMemories Camera Apps）应用，基于 [dired/PMCA-HDMICam](https://github.com/dired/PMCA-HDMICam) 与 [ma1co/OpenMemories-Framework](https://github.com/ma1co/OpenMemories-Framework)。打开应用即进入相机预览并输出**无菜单、无文字叠加的干净 HDMI 画面**，可直接接 HDMI 采集卡当监视器或摄像头使用，同时规避部分机型在 HDMI 输出时出现的 **E:62:10** 报错。
 
 ## 本分支改动
 
-- **完整简体中文汉化** —— 主菜单、页面标题、设备信息、按键事件、显示信息、Wi-Fi / Wi-Fi 直连状态提示、照片回放与安装结果提示均已翻译为中文。
-- **应用改名** —— 应用名与主菜单标题改为「**HDMI 监视器**」（`app_name`、`title_activity_main`、`pmca-source.yaml`），包名 `com.github.dired.pmcahdmicam` 保持不变，可直接覆盖安装旧版。
-- **版本号回退** —— 仓库没有 git 标签时，`versionName` 回退为 `v0.2`，不再生成 `...-null.51.apk` 这样的文件名。
+- **只保留 HDMI 监视器功能** —— 删除了原版的主菜单及其他功能页（按键事件、设备信息、时间、网络、Wi-Fi 设置、Wi-Fi 直连、显示、指示灯、照片回放、查看图片、安装）及其代码、布局、权限和 HTTP 服务依赖。
+- **打开即用** —— `CameraActivity` 直接作为启动入口（`MAIN` / `LAUNCHER`），在相机「应用程序列表」中点开「HDMI 监视器」即进入监视画面，不再需要选择菜单项。
+- **精简权限** —— 仅保留 `CAMERA` 与 `WRITE_EXTERNAL_STORAGE`。
+- **简体中文与改名** —— 应用名改为「HDMI 监视器」；应用内已无菜单文字，APK 体积由约 75 KB 降至约 39 KB。
+- **版本号回退** —— 仓库没有 git 标签时，`versionName` 回退为 `v0.2`，不再生成 `...-null.xx.apk` 这样的文件名。
 
-## 功能列表（主菜单）
-
-| 菜单项 | 说明 |
-| --- | --- |
-| HDMI 监视器 | 打开相机预览并输出干净 HDMI 画面（核心功能） |
-| 按键事件 | 实时显示相机按键 / 拨轮的按下与松开事件 |
-| 设备信息 | 读取相机型号、品牌、序列号、固件、Android 版本等信息 |
-| 时间 | 显示相机当前日期时间与时区 |
-| 网络 | 打开 Wi-Fi 并启动内置 HTTP 服务 |
-| Wi-Fi 设置 | 打开系统 Wi-Fi 设置页 |
-| Wi-Fi 直连 | 启动 Wi-Fi Direct 群组并显示 SSID / 密码 |
-| 显示 | 查看当前输出屏幕与帧缓冲区分辨率，确认键切换输出目标 |
-| 指示灯 | 测试机身指示灯（对焦键点亮对焦灯，确认键循环切换卡片灯模式） |
-| 照片回放 | 浏览存储卡中的照片，确认键查看大图 |
-| 安装 | 安装存储卡 `PMCADEMO` 目录下的 `.spk` 安装包 |
-
-> 进入「HDMI 监视器」后可半按快门对焦、全按快门拍照、拨轮变焦、按删除键（垃圾桶）退出。
-
-## 安装
+## 使用
 
 1. 用 USB 连接相机并开机。
 2. 用 [Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE) 的 `pmca-gui`，或 [pmca-re-reloaded](https://github.com/masterflai/pmca-re-reloaded)，选择下方 APK 安装。
-3. 安装完成后拔掉 USB，在相机菜单 → 应用程序列表中启动「HDMI 监视器」，选择第一项「HDMI 监视器」即可。
+3. 安装完成后拔掉 USB，在相机菜单 → 应用程序列表中启动「HDMI 监视器」，即直接进入干净 HDMI 输出。
+
+进入后可执行的操作：
+
+- 变焦
+- 半按快门对焦
+- 全按快门拍照（照片保存到存储卡）
+- 按删除键（垃圾桶图标）退出应用
+
+> 如果在监视模式下直接关机，下次从应用程序列表启动「HDMI 监视器」会直接进入监视画面。
 
 ## 从源码构建（macOS）
 
@@ -44,7 +37,7 @@ export ANDROID_HOME=$HOME/Library/Android/sdk
 ./gradlew assembleDebug
 ```
 
-生成文件位于 `app/build/outputs/apk/debug/com.github.dired.pmcahdmicam-v0.2.51.apk`（版本号取 git 提交数），使用调试签名，可直接安装到相机。
+生成文件位于 `app/build/outputs/apk/debug/com.github.dired.pmcahdmicam-v0.2.52.apk`（版本号取 git 提交数），使用调试签名，可直接安装到相机。
 
 ## 支持的相机
 

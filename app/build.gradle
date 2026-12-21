@@ -51,7 +51,6 @@ android {
     dependencies {
         implementation 'com.github.ma1co.OpenMemories-Framework:framework:-SNAPSHOT'
         compileOnly 'com.github.ma1co.OpenMemories-Framework:stubs:-SNAPSHOT'
-        implementation 'com.nanohttpd:nanohttpd:2.1.1'
     }
 
     applicationVariants.all {
