@@ -1,3 +1,7 @@
+# PMCA-HDMICam（HDMI 监视器）
+
+**简体中文说明见 [README.zh-CN.md](README.zh-CN.md)** —— 本分支已完成简体中文汉化，应用名改为「HDMI 监视器」。
+
 > # Update on How To Install 2026-11-21
 
 In the past this app needed to be installed throuh the pmca-gui application from [https://github.com/ma1co/Sony-PMCA-RE], which hasn't been updated in 4 years.

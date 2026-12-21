@@ -117,10 +117,10 @@ public class WifiDirectActivity extends BaseActivity {
     protected void wifiStateChanged(int state) {
         switch (state) {
             case WifiManager.WIFI_STATE_ENABLING:
-                log("Enabling wifi");
+                log("正在启用 Wi-Fi");
                 break;
             case WifiManager.WIFI_STATE_ENABLED:
-                log("Wifi enabled");
+                log("Wi-Fi 已启用");
                 break;
         }
     }
@@ -128,7 +128,7 @@ public class WifiDirectActivity extends BaseActivity {
     protected void wifiDirectStateChanged(int state) {
         switch (state) {
             case DirectManager.DIRECT_STATE_ENABLING:
-                log("Enabling wifi direct");
+                log("正在启用 Wi-Fi 直连");
                 break;
             case DirectManager.DIRECT_STATE_ENABLED:
                 wifiDirectEnabled();
@@ -137,33 +137,33 @@ public class WifiDirectActivity extends BaseActivity {
     }
 
     protected void wifiDirectEnabled() {
-        log("Wifi direct enabled");
+        log("Wi-Fi 直连已启用");
         List<DirectConfiguration> configurations = wifiDirectManager.getConfigurations();
         if (configurations.isEmpty()) {
-            log("Error: No configurations found");
+            log("错误：未找到配置");
         } else {
-            log("Creating Group");
+            log("正在创建群组");
             wifiDirectManager.startGo(configurations.get(configurations.size() - 1).getNetworkId());
         }
     }
 
     protected void groupCreated(DirectConfiguration configuration) {
-        log("Group created");
-        log("SSID: " + configuration.getSsid());
-        log("Key: " + configuration.getPreSharedKey());
-        log("Server URL: http://" + MY_IP_ADDRESS + ":" + HttpServer.PORT + "/");
+        log("群组已创建");
+        log("SSID：" + configuration.getSsid());
+        log("密码：" + configuration.getPreSharedKey());
+        log("服务器地址：http://" + MY_IP_ADDRESS + ":" + HttpServer.PORT + "/");
     }
 
     protected void groupCreateFailed() {
-        log("Group create failed");
+        log("创建群组失败");
     }
 
     protected void stationConnected(String address) {
-        log("Station connected: " + address);
+        log("客户端已连接：" + address);
     }
 
     protected void stationDisconnected(String address) {
-        log("Station disconnected: " + address);
+        log("客户端已断开：" + address);
     }
 
     protected void log(String msg) {

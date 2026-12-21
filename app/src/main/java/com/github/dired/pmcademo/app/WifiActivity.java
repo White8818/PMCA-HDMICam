@@ -93,10 +93,10 @@ public class WifiActivity extends BaseActivity {
     protected void wifiStateChanged(int state) {
         switch (state) {
             case WifiManager.WIFI_STATE_ENABLING:
-                log("Enabling wifi");
+                log("正在启用 Wi-Fi");
                 break;
             case WifiManager.WIFI_STATE_ENABLED:
-                log("Wifi enabled");
+                log("Wi-Fi 已启用");
                 break;
         }
     }
@@ -106,22 +106,22 @@ public class WifiActivity extends BaseActivity {
         switch (state) {
             case CONNECTING:
                 if (ssid != null)
-                    log(ssid + ": Connecting");
+                    log(ssid + "：正在连接");
                 break;
             case AUTHENTICATING:
-                log(ssid + ": Authenticating");
+                log(ssid + "：正在验证");
                 break;
             case OBTAINING_IPADDR:
-                log(ssid + ": Obtaining IP");
+                log(ssid + "：正在获取 IP 地址");
                 break;
             case CONNECTED:
                 wifiConnected();
                 break;
             case DISCONNECTED:
-                log("Disconnected");
+                log("连接已断开");
                 break;
             case FAILED:
-                log("Connection failed");
+                log("连接失败");
                 break;
         }
     }
@@ -130,7 +130,7 @@ public class WifiActivity extends BaseActivity {
         WifiInfo info = wifiManager.getConnectionInfo();
         String ssid = info.getSSID();
         String ip = Formatter.formatIpAddress(info.getIpAddress());
-        log(ssid + ": Connected. Server URL: http://" + ip + ":" + HttpServer.PORT + "/");
+        log(ssid + "：已连接，服务器地址：http://" + ip + ":" + HttpServer.PORT + "/");
         webView.loadUrl("https://www.google.com/");
     }
 

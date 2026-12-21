@@ -87,7 +87,7 @@ public class InstallActivity extends BaseActivity implements AdapterView.OnItemC
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         int result = data.getIntExtra("com.sony.scalar.dlsys.scalarainstaller.ResultCode", 0);
-        Toast.makeText(this, "Result: " + result, Toast.LENGTH_LONG).show();
+        Toast.makeText(this, "安装结果：" + result, Toast.LENGTH_LONG).show();
     }
 
     protected void setPermissions(File file) {

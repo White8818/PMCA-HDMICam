@@ -23,10 +23,11 @@ def getVersionName = { ->
             commandLine 'git', 'describe', '--tags', '--abbrev=0'
             standardOutput = stdout
         }
-        return stdout.toString().trim()
+        def name = stdout.toString().trim()
+        return name.isEmpty() ? "v0.2" : name
     }
     catch (ignored) {
-        return null;
+        return "v0.2";
     }
 }
 

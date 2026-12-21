@@ -25,7 +25,7 @@ public class PropertyActivity extends BaseActivity {
     }
 
     protected PropertyListItem properties[] = {
-        new PropertyListItem(R.string.type, getDeviceInfo().isCamera() ? "Camera" : "Other"),
+        new PropertyListItem(R.string.type, getDeviceInfo().isCamera() ? "相机" : "其他"),
         new PropertyListItem(R.string.brand, getDeviceInfo().getBrand()),
         new PropertyListItem(R.string.model, getDeviceInfo().getModel()),
         new PropertyListItem(R.string.category, getDeviceInfo().getCategory().toString()),

@@ -46,8 +46,18 @@ public class DisplayActivity extends BaseActivity {
 
     protected void logDisplay() {
         DisplayManager.Display display = getDisplayManager().getActiveDisplay();
-        logDisplay(display.toString(), getDisplayManager().getDisplayInfo(display));
-        logDisplay("Frame buffer", getDisplayManager().getFrameBufferInfo());
+        logDisplay(getDisplayName(display), getDisplayManager().getDisplayInfo(display));
+        logDisplay("帧缓冲区", getDisplayManager().getFrameBufferInfo());
+    }
+
+    protected String getDisplayName(DisplayManager.Display display) {
+        if (display == DisplayManager.Display.SCREEN)
+            return "屏幕";
+        if (display == DisplayManager.Display.FINDER)
+            return "取景器";
+        if (display == DisplayManager.Display.NONE)
+            return "无";
+        return display.toString();
     }
 
     protected void logDisplay(String displayName, DisplayManager.DisplayInfo info) {

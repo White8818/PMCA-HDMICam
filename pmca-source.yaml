@@ -1,8 +1,8 @@
 ---
 package: com.github.dired.pmcahdmicam
-name: HDMI Camera
+name: HDMI 监视器
 author: dired
-desc: Provides clean HDMI Output
+desc: 提供无界面叠加的干净 HDMI 输出
 homepage: https://github.com/dired/PMCA-HDMICam
 release:
   type: github
