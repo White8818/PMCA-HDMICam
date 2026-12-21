@@ -37,7 +37,7 @@ export ANDROID_HOME=$HOME/Library/Android/sdk
 ./gradlew assembleDebug
 ```
 
-生成文件位于 `app/build/outputs/apk/debug/com.github.dired.pmcahdmicam-v0.2.52.apk`（版本号取 git 提交数），使用调试签名，可直接安装到相机。
+生成文件位于 `app/build/outputs/apk/debug/`，文件名形如 `com.github.dired.pmcahdmicam-v0.2.53.apk`（末尾数字为 git 提交数），使用调试签名，可直接安装到相机。
 
 ## 支持的相机
 
