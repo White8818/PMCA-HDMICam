@@ -83,7 +83,7 @@ Now, the things you can do are limited:
 * Zoom
 * Half-press the shutter button to focus
 * Fully press the shutter button to take a picture (it is saved on your SD card just as if you had taken it outside of Android)
-* Press the trash button to exit
+* Press the MENU button to exit (the trash button no longer exits in v0.4)
 * If you power off the camera while in that mode, when starting PMCADemo from the Application List, it will directly start in that mode (you then don't need to select "Camera" first)
 
 

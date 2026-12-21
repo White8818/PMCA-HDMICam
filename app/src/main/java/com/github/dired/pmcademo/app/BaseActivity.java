@@ -173,10 +173,10 @@ public class BaseActivity extends Activity implements DisplayManager.Listener {
     protected boolean onModeDialChanged(int value) { return false; }
 
     protected boolean onDeleteKeyDown() {
+        // Consume the key but do not exit; the app is exited with the MENU button.
         return true;
     }
     protected boolean onDeleteKeyUp() {
-        onBackPressed();
         return true;
     }
 

@@ -75,6 +75,18 @@ public class CameraActivity extends BaseActivity implements SurfaceHolder.Callba
     }
 
     @Override
+    protected boolean onMenuKeyDown() {
+        // Consume the key so the camera's own menu does not open over the preview.
+        return true;
+    }
+
+    @Override
+    protected boolean onMenuKeyUp() {
+        onBackPressed();
+        return true;
+    }
+
+    @Override
     protected void setColorDepth(boolean highQuality) {
         super.setColorDepth(false);
     }
