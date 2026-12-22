@@ -17,7 +17,7 @@
 ## 使用
 
 1. 用 USB 连接相机并开机。
-2. 用 [Sony-PMCA-RE](https://github.com/ma1co/Sony-PMCA-RE) 的 `pmca-gui`，或 [pmca-re-reloaded](https://github.com/masterflai/pmca-re-reloaded)，选择下方 APK 安装。
+2. 用 [索尼 PMCA 助手（Sony-PMCA-RE 汉化 fork）](https://github.com/White8818/Sony-PMCA-RE) 的 `pmca-gui`，或 [pmca-re-reloaded](https://github.com/masterflai/pmca-re-reloaded)，选择下方 APK 安装。
 3. 安装完成后拔掉 USB，在相机菜单 → 应用程序列表中启动「HDMI 监视器」，即直接进入干净 HDMI 输出。
 
 进入后可执行的操作：
